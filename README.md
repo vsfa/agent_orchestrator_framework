@@ -23,7 +23,7 @@ Once your project claude.MD file has been updated to include this framework, it 
 * scaffold the file system
 * spawn the subagents with additional instructions set as needed for your project's task
 
-You will notice a new folder specific created at the path `.\your_project\aof_orchestrator`
+You will notice a new folder, specific to this framework, created at the path `.\your_project\aof_orchestrator`
 
 This folder contains several files:
 | Filename | Type | Purpose |
