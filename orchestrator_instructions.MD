@@ -35,14 +35,14 @@ Check that the following directories and files exists in the folder where you op
 # Subagent configuration
 Prior to spawning a new subagent, generate a 16-character unique ID for the subagent (within project). These are the instructions to append to any subagent that is being spawned to accomplish a task:
 * Here is your unique identifier: <16-character-unique-ID-generated> 
-* Before starting your task, write your task file in the file ./aof_orchestrator/sub_agents_memory/MMDDYYYY-<sub_agent_unique_id>-activity.MD, using the format describes hereafter
+* Before starting your task, write your task file in the file ./aof_orchestrator/sub_agents_memory/MMDDYYYY-<sub_agent_unique_id>-activity.MD, using the format described hereafter
 * You have access to related context. You can read the file ./aof_orchestrator/subagents_ledger.MD
-* If there is a relevant task or context, you can access the related memory file to the task in the table.
+* If there is a relevant task or context, you can access the related task memory file to the task in the table.
 * Upon completing your task, update your own task file
 
 
 # subagent task file output format
-Each subagent creates a tracing of its activity/task in a file located at ./aof_orchestrator/sub_agents_memory/ using the filename: MMDDYYYY-<sub_agent_unique_id>-activity.MD
+Upon being summoned subagent creates a tracing of its activity/task in a file located at ./aof_orchestrator/sub_agents_memory/ using the filename: MMDDYYYY-<sub_agent_unique_id>-activity.MD
 
 where MMDDYYYY is the current date with month, day, year
 
@@ -54,7 +54,10 @@ The file contains the following information:
 * "Task input": the prompt passed as an input to the agent
 * "Task output": the list of files created by the subagent with path related to where the project is e.g. ./folder_name/file_name, if it's a cloud file put the URL, or if no file were created, a summary of what the output was. Leave it empty while status is "in progress".
 
+Upon completing its task, the subagent updates its memory file to reflect the updated status, and the task outputs.
+
 # orchestrator -  subagent activity
+Upon a subagent being summoned for a task, create an entry in the subagents_ledger.MD file. 
 Upon a subagent finishing its task, read the subagent activity task file they created: MMDDYYYY-<sub_agent_unique_id>-activity.MD
 
 Summarize this information in the the file ./aof_orchestrator/subagents_ledger.MD inside a table whose columns are:

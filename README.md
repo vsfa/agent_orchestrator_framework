@@ -3,6 +3,7 @@ This is my attempt at creating an orchestrator - subagent framework. This framew
 * scafolds a folder and file structure for agent to interact
 * ensures traceability of what subagents accomplish
 * enables shared memory and re-usability of context as needed by subagents, to avoid context bloatedness, and unnecessary re-invention of the wheel by subagents
+* ensures that any new session started in the project folder, is aware of what has been done in previous session with a clear tracking of decisions and outcomes.
 * contains its footprint to its own operating folder to avoid any cross contamination with your own project's tasks.
 
 # Installation
